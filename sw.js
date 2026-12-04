@@ -1,6 +1,6 @@
-const CACHE='misaki-v10',OFF='misaki-offline-1';
+const CACHE='misaki-v11',OFF='misaki-offline-1';
 const root=self.registration.scope, url=p=>new URL(p,root).href;
-const core=['index.html','app.js?v=10','manifest.json'].map(url);
+const core=['index.html','app.js?v=11','manifest.json'].map(url);
 const leaflet=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const images=['marker-icon.png','marker-icon-2x.png','marker-shadow.png','layers.png','layers-2x.png'].map(p=>'https://unpkg.com/leaflet@1.9.4/dist/images/'+p);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);for(const p of core){const r=await fetch(p,{cache:'reload'});if(!r.ok)throw Error(p);await c.put(p,r)}for(const p of leaflet){let r;try{r=await fetch(p,{mode:'cors',cache:'reload'});if(!r.ok)throw Error(p)}catch(err){r=await fetch(p,{mode:'no-cors',cache:'reload'});if(r.type!=='opaque'&&!r.ok)throw err}await c.put(p,r)}await c.put(root,(await c.match(core[0])).clone());await Promise.allSettled(images.map(async p=>{const r=await fetch(p,{mode:'no-cors'});if(r.ok||r.type==='opaque')await c.put(p,r)}));await self.skipWaiting()})()));
