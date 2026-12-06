@@ -1,4 +1,4 @@
-const CACHE='misaki-v64',OFF='misaki-offline-1';
+const CACHE='misaki-v65',OFF='misaki-offline-1';
 const root=self.registration.scope, url=p=>new URL(p,root).href;
 const core=['index.html','app.js?v=64','manifest.json','pasture.webp','edit.webp','new.webp','snap.webp','log.webp','excel.webp','apple-touch-icon.png?v=45','icon-192.png','icon-512.png'].map(url);
 const leaflet=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
